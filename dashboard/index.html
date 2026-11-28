@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="kicker">Token Radar · snapshot 14 Nov 2026 · DefiLlama data</p>
+    <h1>Which protocol launches the next token worth farming?</h1>
+    <p class="lede">Every protocol below records no token yet. Each one is ranked by an
+    implied value computed from its own figures — TVL, its seven-day change,
+    and how long it has run with no token — and each row carries a concrete
+    plan for farming it. Nothing here predicts a launch; it prices the book
+    as it stands.</p>
+    <dl class="stats" id="stats"></dl>
+  </div>
+</header>
+<main>
+  <section class="controls" aria-label="Board controls">
+    <label class="search">Search
+      <input id="q" type="search" placeholder="Protocol, chain or category…" autocomplete="off">
+    </label>
+    <label>Category
+      <select id="cat"><option value="all">All categories</option></select>
+    </label>
+    <label>Sort by
+      <select id="sort">
+        <option value="implied">Implied value</option>
+        <option value="tvl">TVL</option>
+        <option value="change">7-day change</option>
+        <option value="age">Age</option>
+        <option value="name">Name</option>
+      </select>
+    </label>
+    <div class="tabs" role="tablist" aria-label="Board">
+      <button id="tab-pre" role="tab" aria-selected="true">Pre-token board</button>
+      <button id="tab-live" role="tab" aria-selected="false">Already launched</button>
+    </div>
+  </section>
+  <p class="count" id="count" aria-live="polite"></p>
+  <section class="detail" id="detail" hidden></section>
+  <div class="table-wrap">
+    <table id="board">
+      <thead>
+        <tr>
+          <th data-sort="rank">#</th>
+          <th data-sort="name">Protocol</th>
+          <th data-sort="category">Category</th>
+          <th data-sort="chain">Chain</th>
+          <th data-sort="tvl">TVL</th>
+          <th data-sort="change">7d</th>
+          <th data-sort="age">Age</th>
+          <th data-sort="implied">Implied value</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <section class="model-note" id="model-note"></section>
+</main>
+<footer>
+  <p>Implied values are this radar's own claim from the snapshot's figures, not
+  a price and not a prediction of a launch. A protocol “records no token”
+  when DefiLlama carries no token id or ticker for it; that is not proof it
+  has none. Farm steps are suggestions, not financial advice.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
